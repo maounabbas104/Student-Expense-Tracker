@@ -18,6 +18,7 @@ jobs:
         run: sed -i '/com.google.gms.google-services/d' android/settings.gradle.kts android/app/build.gradle.kts
       - name: Set app name and logo
         run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
           sed -i 's/android:label="[^"]*"/android:label="Expense Tracker"/' android/app/src/main/AndroidManifest.xml
           for s in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
             convert assets/logo.png -resize ${s#*:}x${s#*:} android/app/src/main/res/mipmap-${s%:*}/ic_launcher.png
